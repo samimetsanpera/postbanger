@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fi" data-style="poster">
+<head>
+<meta charset="utf-8">
+<title>Postbanger</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Postbanger"><meta property="og:description" content="LinkedIn-vuodesta musavideo"><meta property="og:image" content="https://samimetsanpera.github.io/postbanger/og.png"><meta property="og:url" content="https://samimetsanpera.github.io/postbanger/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Postbanger turns a LinkedIn analytics export into a short vertical music video. A person drops in the export file, picks one of four styles, sees what the numbers said about their year and saves the video. Bold flat colour page with a live video in the middle. Also known as a LinkedIn wrapped or year in review maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:BC;font-weight:800;src:url(fonts/barlowcond.woff2)}
+@font-face{font-family:B;font-weight:600;src:url(fonts/barlow.woff2)}
+@font-face{font-family:Unb;font-weight:900;src:url(fonts/unbounded.woff2)}
+@font-face{font-family:Pix;font-weight:400 900;src:url(fonts/jersey.woff2)}
+@font-face{font-family:Ins;font-style:italic;src:url(fonts/instrument.woff2)}
+@font-face{font-family:Fam;font-weight:500;src:url(fonts/familjen500.woff2)}
+@font-face{font-family:Fam;font-weight:700;src:url(fonts/familjen700.woff2)}
+:root{color-scheme:light;--bg:#c8ff1a;--ink:#0a0a0a;--card:#0a0a0a;--on:#c8ff1a;--head:Unb}
+[data-style=poster]{--bg:#ff6a2b;--ink:#0f1b2d;--card:#0f1b2d;--on:#e6edf6;--head:BC}
+[data-style=cd]{--bg:#a9c4ff;--ink:#101430;--card:#101430;--on:#fff;--head:Pix}
+[data-style=news]{color-scheme:dark;--bg:#0c2f86;--ink:#fff;--card:#d3182b;--on:#fff;--head:BC}
+[data-style=film]{color-scheme:dark;--bg:#3b1a3d;--ink:#ffeec2;--card:#ffeec2;--on:#3b1a3d;--head:Ins}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Fam,system-ui,sans-serif;overflow-x:clip;transition:background .35s,color .35s}
+h1,h2{font-family:var(--head),Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+[data-style=film] :is(h1,h2){font-style:italic;font-weight:400}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;min-height:48px;border:0;border-radius:0;padding:10px 20px;background:var(--card);color:var(--on);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header,main,footer{max-width:1680px;margin-inline:auto;padding-inline:max(16px,4vw,env(safe-area-inset-left,0px))}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+[data-style=poster] .logo g path:last-child{fill:#e6edf6}
+.logo svg{display:block;height:clamp(34px,calc(1.8vw + 27px),70px);width:auto}@media(max-width:389px){.logo svg{height:28px}#lang button{min-width:42px!important}}
+#lang{display:flex;gap:4px}#lang button{min-width:46px;min-height:44px;padding:0;background:none;color:var(--ink)}
+#lang button[aria-pressed=true]{background:var(--card);color:var(--on)}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding-block:4px 48px}
+h1{font-size:clamp(33px,8.6vw,56px);overflow-wrap:break-word}
+:is([data-style=poster],[data-style=news],[data-style=cd],[data-style=film]) h1{font-size:clamp(46px,12.5vw,84px);line-height:.95}
+:is([data-style=poster],[data-style=news],[data-style=cd],[data-style=film]) :is(h2,.drop b){font-size:clamp(34px,5vw,62px)!important;line-height:.98}
+.stage{justify-self:center;--r:.5625;width:min(100%,64vh*var(--r),500px);width:min(100%,64svh*var(--r),500px)}
+#cv{display:block;width:100%;aspect-ratio:var(--r);background:#000}
+.ctl{display:flex;gap:8px;margin-top:8px}.ctl button{flex:1;padding:8px}
+.tag{margin:8px 0 0;font-size:.9em}
+#out label{display:block;margin-top:12px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+[data-style=poster] .stage #cv{box-shadow:0 0 0 3px var(--ink)}
+#styles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#styles button{display:block;padding:0;background:none;color:var(--ink);text-align:left;font-size:.95em;line-height:1.2;min-width:0}#styles b{display:block;overflow-wrap:anywhere;hyphens:auto}
+#styles canvas{display:block;width:100%;aspect-ratio:9/13;background:#000;margin-bottom:12px;transition:transform .25s}
+#styles button[aria-pressed=true] canvas{outline:5px solid var(--ink);transform:rotate(-2deg) scale(1.03)}
+@media(max-width:560px),(min-width:680px) and (max-width:1099px){#styles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max(29%,104px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:16px;margin-inline:calc(-1*max(16px,4vw));padding:10px max(16px,4vw)}#styles button{scroll-snap-align:start}}
+@media(min-width:680px){
+main{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(28px,5vw,100px)}
+.stage{grid-column:2;grid-row:1/9;position:sticky;top:12px;align-self:start;width:min(40vw,(100vh - 190px)*var(--r),760px);width:min(40vw,(100svh - 190px)*var(--r),760px)}
+h1{font-size:clamp(32px,4.5vw,84px)}:is([data-style=poster],[data-style=news],[data-style=cd],[data-style=film]) h1{font-size:clamp(48px,7vw,136px)}}
+@media(min-width:680px) and (max-height:500px){.stage{width:min(34vw,86svh*var(--r))}.ctl button{padding:6px;font-size:.85em}}
+@media(min-width:1500px){body{font-size:20px}}@media(min-width:2200px){body{font-size:23px}header,main,footer{max-width:2100px}}
+</style>
+<header><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3063 516" role="img" aria-label="Postbanger"><path fill="currentColor" d="M7.2 200H108.8V256.8L104.8 268V344L108.8 366V496H7.2ZM78.8 315.2Q82.8 277.6 98.6 250.2Q114.4 222.8 140 207.8Q165.6 192.8 198 192.8Q232 192.8 257.2 208Q282.4 223.2 296.6 250.8Q310.8 278.4 310.8 315.2Q310.8 351.6 296.6 379.2Q282.4 406.8 257.2 422Q232 437.2 198 437.2Q165.2 437.2 139.8 422Q114.4 406.8 98.8 379.4Q83.2 352 78.8 315.2ZM208.4 315.2Q208.4 302 203 291.6Q197.6 281.2 187.8 275.2Q178 269.2 165.2 269.2Q152 269.2 139.6 275.2Q127.2 281.2 118 291.6Q108.8 302 104.8 315.2Q108.8 328.4 118 338.6Q127.2 348.8 139.6 354.8Q152 360.8 165.2 360.8Q178 360.8 187.8 354.8Q197.6 348.8 203 338.6Q208.4 328.4 208.4 315.2ZM481.2 437.2Q435.6 437.2 401.4 422Q367.2 406.8 348.2 379.2Q329.2 351.6 329.2 315.2Q329.2 278.4 348.2 250.8Q367.2 223.2 401.4 208Q435.6 192.8 481.2 192.8Q526.8 192.8 561 208Q595.2 223.2 614.2 250.8Q633.2 278.4 633.2 315.2Q633.2 351.6 614.2 379.2Q595.2 406.8 561 422Q526.8 437.2 481.2 437.2ZM481.2 363.2Q497.2 363.2 508.2 357.6Q519.2 352 525 341.2Q530.8 330.4 530.8 315.2Q530.8 299.6 525 288.8Q519.2 278 508.2 272.4Q497.2 266.8 481.2 266.8Q465.6 266.8 454.4 272.4Q443.2 278 437.4 288.8Q431.6 299.6 431.6 314.8Q431.6 330.4 437.4 341.2Q443.2 352 454.4 357.6Q465.6 363.2 481.2 363.2ZM944.8 351.6Q944.8 380.4 926.8 399.4Q908.8 418.4 876.6 427.8Q844.4 437.2 801.2 437.2Q756.8 437.2 723 426.6Q689.2 416 669.8 397Q650.4 378 649.2 352.8H752.4Q755.2 359.6 762 364.2Q768.8 368.8 779.8 371Q790.8 373.2 806.8 373.2Q826 373.2 836 370.4Q846 367.6 846 362.4Q846 356.4 837.6 353.8Q829.2 351.2 810.4 350L772.8 347.6Q729.2 344.8 703.4 335.8Q677.6 326.8 666.4 311.2Q655.2 295.6 655.2 274Q655.2 246.4 672.6 228.4Q690 210.4 721.2 201.6Q752.4 192.8 794 192.8Q834.8 192.8 866.4 203Q898 213.2 917.2 231.2Q936.4 249.2 939.6 273.6H836.4Q834.4 267.2 828.4 262.6Q822.4 258 812.8 255.4Q803.2 252.8 789.6 252.8Q771.2 252.8 762.8 255.8Q754.4 258.8 754.4 264Q754.4 270 759.6 272.4Q764.8 274.8 780 275.6L830.4 278.8Q873.6 281.2 898.6 290.2Q923.6 299.2 934.2 314.4Q944.8 329.6 944.8 351.6ZM955.2 274V230.4L1000.4 207.6L1044.8 137.2H1102V200H1192V274H1102V321.2Q1102 343.2 1110.4 352.2Q1118.8 361.2 1144.8 361.2Q1160.8 361.2 1173.4 359Q1186 356.8 1196 353.6V427.2Q1182.4 431.2 1162.6 434.2Q1142.8 437.2 1121.2 437.2Q1080.4 437.2 1053.6 425Q1026.8 412.8 1013.6 389.6Q1000.4 366.4 1000.4 334.4V274ZM1761.9 430 1750.3 348.8 1761.9 315.2 1750.3 282 1761.9 200H1867.5L1851.5 314.8L1867.5 430ZM1783.1 315.2Q1779.1 352 1763.3 379.4Q1747.5 406.8 1722.1 422Q1696.7 437.2 1663.9 437.2Q1630.3 437.2 1604.9 422Q1579.5 406.8 1565.3 379.2Q1551.1 351.6 1551.1 315.2Q1551.1 278.4 1565.3 250.8Q1579.5 223.2 1604.9 208Q1630.3 192.8 1663.9 192.8Q1696.7 192.8 1722.1 207.8Q1747.5 222.8 1763.5 250.2Q1779.5 277.6 1783.1 315.2ZM1653.5 315.2Q1653.5 328.4 1658.9 338.6Q1664.3 348.8 1674.1 354.8Q1683.9 360.8 1696.7 360.8Q1709.9 360.8 1722.3 354.8Q1734.7 348.8 1744.1 338.6Q1753.5 328.4 1757.1 315.2Q1753.5 302 1744.1 291.6Q1734.7 281.2 1722.3 275.2Q1709.9 269.2 1696.7 269.2Q1683.9 269.2 1674.1 275.2Q1664.3 281.2 1658.9 291.6Q1653.5 302 1653.5 315.2ZM1886.7 200H1988.3L2004.3 298V430H1902.7V282.4ZM2083.9 192.8Q2117.5 192.8 2141.1 206.2Q2164.7 219.6 2177.3 243.8Q2189.9 268 2189.9 300.4V430H2088.3V314.8Q2088.3 295.6 2077.7 285.2Q2067.1 274.8 2047.9 274.8Q2034.3 274.8 2024.5 280.2Q2014.7 285.6 2009.5 295.8Q2004.3 306 2004.3 320.4L1974.3 305.2Q1979.9 267.6 1995.9 242.6Q2011.9 217.6 2034.7 205.2Q2057.5 192.8 2083.9 192.8ZM2418.3 371.2V333.2L2421.5 322V257.6L2418.3 249.2V200H2519.9V368.8Q2519.9 410 2499.5 440.2Q2479.1 470.4 2441.9 486.8Q2404.7 503.2 2353.5 503.2Q2320.7 503.2 2292.9 494.8Q2265.1 486.4 2236.7 470.4V396.4Q2261.5 414.4 2289.7 423Q2317.9 431.6 2347.1 431.6Q2381.5 431.6 2399.9 418.4Q2418.3 405.2 2418.3 371.2ZM2327.5 401.6Q2294.7 401.6 2269.1 388.6Q2243.5 375.6 2228.9 352Q2214.3 328.4 2214.3 297.2Q2214.3 265.6 2228.9 242.2Q2243.5 218.8 2269.1 205.8Q2294.7 192.8 2327.5 192.8Q2352.3 192.8 2372.5 200.4Q2392.7 208 2408.1 220.4Q2423.5 232.8 2433.9 247Q2444.3 261.2 2449.5 274.8Q2454.7 288.4 2454.7 298.4Q2454.7 312.4 2446.5 330Q2438.3 347.6 2422.3 364Q2406.3 380.4 2382.5 391Q2358.7 401.6 2327.5 401.6ZM2363.1 334.4Q2383.1 334.4 2397.9 324.8Q2412.7 315.2 2421.5 297.2Q2412.3 278.8 2397.5 269.4Q2382.7 260 2363.1 260Q2349.1 260 2338.5 264.2Q2327.9 268.4 2322.1 276.8Q2316.3 285.2 2316.3 297.2Q2316.3 308.8 2321.9 317.2Q2327.5 325.6 2338.1 330Q2348.7 334.4 2363.1 334.4ZM2695.5 437.2Q2652.7 437.2 2618.9 421.8Q2585.1 406.4 2565.5 378.6Q2545.9 350.8 2545.9 314Q2545.9 277.6 2564.9 250.4Q2583.9 223.2 2616.7 208Q2649.5 192.8 2690.3 192.8Q2733.1 192.8 2763.1 211Q2793.1 229.2 2809.1 262.6Q2825.1 296 2825.1 341.6H2629.1V286H2765.9L2738.7 304.8Q2737.1 290.8 2731.3 281.2Q2725.5 271.6 2716.3 266.6Q2707.1 261.6 2694.3 261.6Q2679.5 261.6 2669.3 267.4Q2659.1 273.2 2653.7 283.2Q2648.3 293.2 2648.3 305.6Q2648.3 324.8 2656.9 337.8Q2665.5 350.8 2683.1 357.6Q2700.7 364.4 2727.5 364.4Q2752.3 364.4 2775.9 358.8Q2799.5 353.2 2819.5 342.8V404.4Q2793.9 420.4 2763.7 428.8Q2733.5 437.2 2695.5 437.2ZM2841.9 200H2945.9L2959.5 281.2V430H2857.9V280ZM3061.1 195.2V281.2Q3047.5 278.8 3036.7 277.8Q3025.9 276.8 3017.5 276.8Q3002.3 276.8 2989.1 282.2Q2975.9 287.6 2967.7 301.6Q2959.5 315.6 2959.5 341.6L2941.5 319.2Q2945.5 294.4 2951.7 271.8Q2957.9 249.2 2968.3 231.4Q2978.7 213.6 2994.7 203.2Q3010.7 192.8 3034.7 192.8Q3040.7 192.8 3047.1 193.4Q3053.5 194 3061.1 195.2Z"/><g transform="translate(1145.0 -1.7) scale(0.8929)"><path fill="currentColor" fill-rule="evenodd" d="M80 208H314A122 122 0 0 1 436 330V366A122 122 0 0 1 314 488H80ZM206 268V428L344 348Z"/><path fill="currentColor" d="M80 24H184V209H80Z"/></g></svg></div><div id="lang" role="group" aria-label="Kieli / Language / Språk"></div></header>
+<main>
+<h1 data-t="h1">Sun LinkedIn-vuosi, mutta siitä tuli biisi</h1>
+<div class="stage"><canvas id="cv" width="720" height="1280" role="img" aria-label="Video"></canvas>
+<div class="ctl"><button id="play" data-t="soundOn">Ääni päälle</button><button id="again" class="line" data-t="restart">Alusta</button></div>
+<p class="tag" id="tag" data-t="sample">Esimerkki, keksityt luvut</p></div>
+<div id="styles" role="group" aria-label="Tyyli"></div>
+
+<style>
+.drop{display:block;cursor:pointer;background:var(--card);color:var(--on);padding:26px 20px;position:relative}
+.drop.over{transform:rotate(-1deg) scale(1.01)}
+.drop b{display:block;font:900 clamp(22px,5.4vw,34px)/1.1 var(--head),Impact,sans-serif}
+[data-style=film] .drop b{font-style:italic;font-weight:400}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop:focus-within{outline:4px solid var(--ink);outline-offset:4px}
+.drop span{display:block;margin-top:8px}
+#err{background:#fff;color:#a10016;padding:12px 16px;margin:10px 0 0;font-weight:700}
+details{border-top:3px solid var(--ink);padding:12px 0}details:last-of-type{border-bottom:3px solid var(--ink)}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+details ol{margin:8px 0;padding-left:22px}details a{color:inherit;font-weight:700}
+textarea{width:100%;min-height:110px;padding:12px;font-size:16px;background:#fff;color:#111;border:3px solid var(--ink);border-radius:0;margin:8px 0}
+</style>
+<section aria-labelledby="dropT">
+<label class="drop" id="drop"><input type="file" id="file" multiple accept=".xlsx,.csv,.zip"><b id="dropT" data-t="drop">Heitä Export-tiedosto tähän</b><span data-t="dropSub">Tiedosto ei lähde sun laitteelta minnekään. Video syntyy tässä selaimessa.</span></label>
+<p id="err" role="alert" hidden></p>
+<details style="margin-top:20px"><summary data-t="howT">Mistä sen tiedoston saa?</summary><ol><li><a href="https://www.linkedin.com/analytics/creator/content/" target="_blank" rel="noopener" data-t="how1">Avaa LinkedInin analytiikka tietokoneella</a></li><li data-t="how2">Valitse ajaksi 365 päivää</li><li data-t="how3">Paina Export ja tuo .xlsx-tiedosto tänne</li></ol></details>
+<details id="more"><summary data-t="textT">Menikö aihe pieleen?</summary><p data-t="textP">Arvaamme aiheen postaustesi linkeistä. Liitä tähän muutama postaus kokonaan, niin aihe, värit ja tunnukset tulevat niistä. LinkedInin data-arkiston Shares.csv käy myös, heitä se samaan laatikkoon.</p><label for="texts" data-t="textL">Postausten tekstit</label><textarea id="texts"></textarea><button id="useTexts" data-t="textB">Lue aiheet</button></details>
+</section>
+
+<style>
+#found h2{font-size:clamp(26px,6vw,42px);margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:3px solid var(--ink)}
+.row b{font-size:1.15em;line-height:1.2}.row small{display:block;font-size:.9em;font-weight:500;margin-top:2px}
+.sw{display:inline-block;width:30px;height:30px;margin-right:6px;vertical-align:middle}
+.edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:end;border-top:3px solid var(--ink);padding-top:16px;margin-top:4px}
+.edit label{font-weight:700;font-size:15px}.edit :is(input,select){display:block;width:100%;height:48px;font-size:16px;padding:0 12px;border:3px solid var(--ink);border-radius:0;background:#fff;color:#111;margin-top:4px}
+#make{width:100%;min-height:68px;font-size:22px;margin-top:20px}
+.bar{height:26px;border:3px solid var(--ink);margin-top:14px}.bar i{display:block;height:100%;width:0;background:var(--ink)}
+#out video{display:block;width:min(100%,320px);margin:12px 0;background:#000}
+</style>
+<section id="found" aria-live="polite"><h2 data-t="foundT">Mitä luvut kertoi</h2><div id="rows"></div>
+<div class="edit"><label><span data-t="fName">Nimi videoon</span><input id="name" maxlength="32" autocomplete="off"></label><label><span data-t="fT1">Aihe 1</span><select id="t1"></select></label><label><span data-t="fT2">Aihe 2</span><select id="t2"></select></label><label><span data-t="fEx">Selitys hiljaisuudelle</span><input id="excuse" maxlength="32" autocomplete="off" data-ph="phEx"></label></div>
+<button id="make" data-t="make">Tee video</button>
+<div id="prog" hidden><div class="bar"><i id="pbar"></i></div><p id="ptxt"></p></div>
+<div id="out" hidden><video id="vid" controls playsinline></video><label for="ptext" data-t="postL">Postauksen teksti, muokkaa vapaasti</label><textarea id="ptext" rows="5"></textarea><div class="acts"><button id="postIt" data-t="postIt">Tee LinkedIn-postaus</button><button id="save" class="line" data-t="save">Tallenna video</button><button id="copy" class="line" data-t="copy">Kopioi teksti</button></div><p id="saveMsg" role="status"></p></div>
+</section>
+
+<style>
+#don h2{font-size:clamp(26px,6vw,42px)}#don .t{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+footer{padding-block:20px 40px;font-size:.9em}
+</style>
+<section id="don" hidden><h2 data-t="donT">Naurahditko? Tarjoa kebab.</h2><p data-t="donP">Postbanger on ilmainen. Kebab ei ole.</p><div class="t" id="tiers"></div><p id="donMsg" role="status"></p></section>
+</main>
+<footer><p data-t="foot">Postbanger ei ole LinkedInin palvelu eikä sen hyväksymä.</p><p id="statNote" data-t="stat" hidden></p></footer>
+<script src="vendor/mp4-muxer.js"></script>
+<script src="p.js"></script>
+</body>
+</html>
