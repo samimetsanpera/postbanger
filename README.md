@@ -1,6 +1,6 @@
 # Postbanger
 
-LinkedIn-vuodesta musavideo: https://samimetsanpera.github.io/postbanger/
+LinkedIn-vuodesta musavideo, ilmainen kunhan tägäät postaukseen #postbanger: https://samimetsanpera.github.io/postbanger/
 
 Tämä repo sisältää vain julkaistun sivun. Tiedosto käsitellään selaimessa, sitä ei lähetetä minnekään.
 

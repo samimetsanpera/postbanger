@@ -101,13 +101,15 @@ textarea{width:100%;min-height:110px;padding:12px;font-size:16px;background:#fff
 .edit label{font-weight:700;font-size:15px}.edit :is(input,select){display:block;width:100%;height:48px;font-size:16px;padding:0 12px;border:3px solid var(--ink);border-radius:0;background:#fff;color:#111;margin-top:4px}
 #make{width:100%;min-height:68px;font-size:22px;margin-top:20px}
 .bar{height:26px;border:3px solid var(--ink);margin-top:14px}.bar i{display:block;height:100%;width:0;background:var(--ink)}
+.free{margin:16px 0 0;font-weight:700}
 #out video{display:block;width:min(100%,320px);margin:12px 0;background:#000}
 </style>
 <section id="found" aria-live="polite"><h2 data-t="foundT">Mitä luvut kertoi</h2><div id="rows"></div>
 <div class="edit"><label><span data-t="fName">Nimi videoon</span><input id="name" maxlength="32" autocomplete="off"></label><label><span data-t="fT1">Aihe 1</span><select id="t1"></select></label><label><span data-t="fT2">Aihe 2</span><select id="t2"></select></label><label><span data-t="fEx">Selitys hiljaisuudelle</span><input id="excuse" maxlength="32" autocomplete="off" data-ph="phEx"></label></div>
+<p class="free" data-t="free">Videon käyttö on ilmaista, kunhan tägäät postaukseen #postbanger.</p>
 <button id="make" data-t="make">Tee video</button>
 <div id="prog" hidden><div class="bar"><i id="pbar"></i></div><p id="ptxt"></p></div>
-<div id="out" hidden><video id="vid" controls playsinline></video><label for="ptext" data-t="postL">Postauksen teksti, muokkaa vapaasti</label><textarea id="ptext" rows="5"></textarea><div class="acts"><button id="postIt" data-t="postIt">Tee LinkedIn-postaus</button><button id="save" class="line" data-t="save">Tallenna video</button><button id="copy" class="line" data-t="copy">Kopioi teksti</button></div><p id="saveMsg" role="status"></p></div>
+<div id="out" hidden><video id="vid" controls playsinline></video><label for="ptext" data-t="postL">Postauksen teksti, muokkaa vapaasti</label><textarea id="ptext" rows="5"></textarea><p class="free" data-t="free"></p><div class="acts"><button id="postIt" data-t="postIt">Tee LinkedIn-postaus</button><button id="save" class="line" data-t="save">Tallenna video</button><button id="copy" class="line" data-t="copy">Kopioi teksti</button></div><p id="saveMsg" role="status"></p></div>
 </section>
 
 <style>
