@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Postbanger, tilastot</title>
+<style>
+@font-face{font-family:BC;font-weight:800;src:url(fonts/barlowcond.woff2)}@font-face{font-family:F;font-weight:500;src:url(fonts/familjen500.woff2)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#0f1b2d;color:#e6edf6;font:500 17px/1.45 F,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px max(16px,4vw) 60px}h1,h2,.big{font-family:BC,Impact,sans-serif;line-height:1}h1{font-size:40px;margin:0 0 20px}h2{font-size:28px;margin:36px 0 10px}
+.big{font-size:clamp(90px,24vw,190px);color:#ff6a2b;font-variant-numeric:tabular-nums}select,button,input{font:inherit;min-height:46px;padding:8px 14px;border:2px solid #e6edf6;border-radius:0;background:#0f1b2d;color:#e6edf6}button{background:#ff6a2b;border-color:#ff6a2b;color:#0f1b2d;cursor:pointer}input{width:100%;margin:8px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:44px}.r{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0;border-top:1px solid #3a5578}.r i{grid-column:1/-1;height:6px;background:#ff6a2b}.r b{font-variant-numeric:tabular-nums}
+#days{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:2px solid #e6edf6}#days i{flex:1;background:#ff6a2b;min-height:1px}.x{display:flex;justify-content:space-between;font-size:14px}#login{max-width:420px}
+</style></head><body><main><h1>Postbanger, tilastot</h1>
+<div id="login" hidden><p>Kirjaudu samalla koodilla kuin Elämäkoneen seurantaan.</p><form id="f1"><label>Sähköposti<input id="em" type="email" autocomplete="email" required></label><button>Lähetä koodi</button></form><form id="f2" hidden><label>Koodi sähköpostista<input id="co" inputmode="numeric" autocomplete="one-time-code" required></label><button>Kirjaudu</button></form></div>
+<p id="msg" role="status"></p>
+<div id="app" hidden><label>Aika <select id="per"><option value="7">7 päivää</option><option value="30" selected>30 päivää</option><option value="9999">Kaikki</option></select></label>
+<div class="big" id="n"></div><p id="sub"></p><h2>Videot päivittäin</h2><div id="days"></div><div class="x"><span id="d0"></span><span id="d1"></span></div>
+<div class="g"><section><h2>Mihin asti päästiin</h2><div id="path"></div></section><section><h2>Tyylit, valmiit videot</h2><div id="sty"></div></section><section><h2>Laitteet</h2><div id="dev"></div></section><section><h2>Virheet</h2><div id="err"></div></section></div></div></main>
+<script src="config.js"></script><script>
+const $=i=>document.getElementById(i),SB='https://fdacjymzibrprqmcibar.supabase.co',H={apikey:'sb_publishable_LYGDTejqnB6FWik7AQuXPA_NST9wr7a','Content-Type':'application/json'},K='ek_auth';let rows=[],email='';
+const get=()=>{try{return JSON.parse(localStorage.getItem(K))}catch{return null}},post=(p,b,h)=>fetch(SB+p,{method:'POST',headers:{...H,...h},body:JSON.stringify(b)});
+async function tok(){let s=get();if(!s)return null;if(s.expires_at*1000>Date.now()+6e4)return s.access_token;const r=await post('/auth/v1/token?grant_type=refresh_token',{refresh_token:s.refresh_token});if(!r.ok)return null;s=await r.json();localStorage.setItem(K,JSON.stringify(s));return s.access_token}
+async function start(){if(!CONFIG.laskuri){$('msg').textContent='Laskuri ei ole vielä päällä.';return}const t=await tok();if(!t){$('login').hidden=false;return}const r=await fetch(CONFIG.laskuri+'/tilasto',{headers:{Authorization:'Bearer '+t}});if(!r.ok){$('login').hidden=false;$('msg').textContent=r.status===403?'Tällä tunnuksella ei pääse tilastoihin.':'Tilastojen haku ei onnistunut.';return}rows=await r.json();$('login').hidden=true;$('msg').textContent='';$('app').hidden=false;draw()}
+const iso=d=>d.toLocaleDateString('sv-SE',{timeZone:'Europe/Helsinki'}),nf=new Intl.NumberFormat('fi-FI');
+function list(id,a){const m=Math.max(1,...a.map(x=>x[1]));$(id).replaceChildren(...a.map(([k,v])=>{const r=document.createElement('div'),s=document.createElement('span'),b=document.createElement('b'),i=document.createElement('i');r.className='r';s.textContent=k;b.textContent=nf.format(v);i.style.width=v/m*100+'%';r.append(s,b,i);return r}))}
+function draw(){const n=+$('per').value,first=rows[0]?.paiva||iso(new Date()),c=iso(new Date(Date.now()-(n-1)*864e5)),from=n>999||c<first?first:c,R=rows.filter(r=>r.paiva>=from),S=k=>R.filter(r=>r.tapahtuma===k).reduce((a,r)=>a+ +r.maara,0);
+$('n').textContent=nf.format(S('video-valmis'));$('sub').textContent=`valmista videota, ${nf.format(S('kaynti'))} käyntiä`;
+const D=[];for(let d=new Date(from+'T12:00:00Z');iso(d)<=iso(new Date());d=new Date(+d+864e5)){const k=iso(d);D.push([k,R.filter(r=>r.paiva===k&&r.tapahtuma==='video-valmis').reduce((a,r)=>a+ +r.maara,0)])}
+const m=Math.max(1,...D.map(x=>x[1]));$('days').replaceChildren(...D.map(([k,v])=>{const i=document.createElement('i');i.style.height=v/m*100+'%';i.title=k+': '+v;return i}));const f=k=>new Date(k+'T12:00:00Z').toLocaleDateString('fi-FI');$('d0').textContent=f(D[0][0]);$('d1').textContent=f(D.at(-1)[0]);
+list('path',[['Käynti sivulla','kaynti'],['Oma tiedosto luettu','tiedosto-ok'],['Videon teko aloitettu','video-aloitettu'],['Video valmis','video-valmis'],['Video tallennettu','tallennettu'],['Tee LinkedIn-postaus painettu','postaus'],['Tuli toisen videon linkistä','tuli-videon-linkista']].map(([a,b])=>[a,S(b)]));
+list('sty',[['Alkuperäinen','poster'],['Reivit klo 4','rave'],['Poltettu CD','cd'],['Uutislähetys','news'],['Pääosassa','film']].map(([a,b])=>[a,S('valmis-'+b)]).sort((a,b)=>b[1]-a[1]));list('dev',[['Puhelin tai tabletti',S('laite-puhelin')],['Tietokone',S('laite-kone')]]);list('err',[['Tiedostoa ei voitu lukea',S('virhe-tiedosto')],['Videon teko epäonnistui',S('virhe-video')]])}
+$('per').onchange=draw;$('f1').onsubmit=async e=>{e.preventDefault();email=$('em').value.trim().toLowerCase();const r=await post('/auth/v1/otp',{email,create_user:false});if(!r.ok)return $('msg').textContent='Koodin lähetys epäonnistui.';$('msg').textContent='';$('f1').hidden=true;$('f2').hidden=false;$('co').focus()};
+$('f2').onsubmit=async e=>{e.preventDefault();const r=await post('/auth/v1/verify',{type:'email',email,token:$('co').value.replace(/\D/g,'')});if(!r.ok)return $('msg').textContent='Koodi on väärä tai vanhentunut.';localStorage.setItem(K,JSON.stringify(await r.json()));start()};
+start();
+</script></body></html>
